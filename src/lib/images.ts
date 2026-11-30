@@ -21,10 +21,10 @@ export const SITE_IMAGES = {
   accountSide: '/img/products/drop002/drop002-duo-02.jpg',
   /** Drop 001 editorial on the home page. */
   lookbook: {
-    lead: '/img/products/drop002/drop002-duo-01.jpg',
+    lead: '/img/products/drop002/chosen-car-01.jpg',
     side: '/img/products/drop002/look-mural-02.jpg',
     detail: '/img/products/drop002/set-grau-detail.jpg',
-    strip: ['/img/products/drop002/look-duo-05.jpg', '/img/products/drop002/set-weiss-02.jpg', '/img/products/drop002/look-duo-04.jpg', '/img/products/drop002/look-cafe-02.jpg'],
+    strip: ['/img/products/drop002/chosen-wall-01.jpg', '/img/products/drop002/set-weiss-02.jpg', '/img/products/drop002/chosen-wall-02.jpg', '/img/products/drop002/look-cafe-02.jpg'],
   },
   categories: {
     tops: '/img/products/drop002/set-grau-01.jpg',
