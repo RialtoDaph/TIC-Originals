@@ -21,8 +21,6 @@ export function mapProduct(r: Row): Product {
     category: normalizeCategory(r.category as string),
     priceCents: r.price_cents as number,
     model: (r.model as string) ?? '',
-    preorder: (r.preorder as boolean) ?? false,
-    shipsFrom: (r.ships_from as string | null) ?? null,
     setName: (r.set_name as string) ?? '',
     color: r.color as string,
     materialDe: r.material_de as string,

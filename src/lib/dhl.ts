@@ -254,9 +254,9 @@ export type LabelOutcome = { ok: true; shipmentNo: string } | { ok: false; skipp
 /**
  * Creates the DHL label for a paid order, stores the PDF in the private "shipping-labels" bucket and
  * writes the shipment number into orders.tracking. Safe to call more than once: orders that already
- * have a tracking number are skipped. `auto` = triggered by the payment webhook (pre-orders wait).
+ * have a tracking number are skipped.
  */
-export async function createLabelForOrder(admin: SupabaseClient, orderId: string, opts: { auto?: boolean } = {}): Promise<LabelOutcome> {
+export async function createLabelForOrder(admin: SupabaseClient, orderId: string): Promise<LabelOutcome> {
   if (!dhlLive()) return { ok: false, skipped: 'not_configured' };
   const cfg = config('production')!;
   const { data: o, error } = await admin.from('orders').select('*, order_items(product_id, qty)').eq('id', orderId).single();
@@ -266,7 +266,6 @@ export async function createLabelForOrder(admin: SupabaseClient, orderId: string
   if (order.tracking) return { ok: false, skipped: 'has_tracking' };
   if (order.carrier && order.carrier !== 'DHL') return { ok: false, skipped: 'other_carrier' };
   if (!['confirmed', 'processing'].includes(order.status)) return { ok: false, skipped: 'status' };
-  if (opts.auto && order.flags.includes('preorder')) return { ok: false, skipped: 'preorder' };
 
   // Claim the order so a retried webhook and a click in the dashboard can't book two labels.
   const { data: claimed } = await admin

@@ -8,7 +8,6 @@ import { ShopFooter } from '../Footers';
 import { CartDrawer } from '../CartDrawer';
 import { categoryLabel } from '@/lib/categories';
 import { colorsOf, displayName, onePerModel } from '@/lib/models';
-import { preorderDate } from '@/lib/preorder';
 import { ColorDots, ColorPicker } from '../Swatches';
 import type { Product } from '@/lib/types';
 import { Photo } from '../Photo';
@@ -39,7 +38,6 @@ function Card({ p, small = false, index = 0 }: { p: Product; small?: boolean; in
       <span className={small ? s.nameSm : s.name}>{displayName(p)}</span>
       <span className={small ? s.priceSm : s.price}>
         {price(p.priceCents / 100)}
-        {p.preorder && <span className={s.preTag}>{t.preorder}</span>}
       </span>
       <ColorDots colors={colors} label={t.colorsN(colors.length)} />
     </Link>
@@ -109,7 +107,7 @@ export function ShopList({ category }: { category: string }) {
 
 /** "Komplettes Set": the other pieces of p's set, each with sizes that add straight to the cart. */
 function SetPieces({ p }: { p: Product }) {
-  const { t, lang, products, price, addToCart, setCartOpen } = useStore();
+  const { t, products, price, addToCart, setCartOpen } = useStore();
   const [done, setDone] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -121,7 +119,6 @@ function SetPieces({ p }: { p: Product }) {
       <span className={s.sizeLabel}>{t.completeSet}</span>
       <span className={s.setHint}>{t.setHint}</span>
       {pieces.map((x) => {
-        const ships = preorderDate(x, lang);
         return (
           <div key={x.id} className={s.setRow}>
             <Link href={'/shop/' + x.slug} className={s.setImg}>
@@ -131,10 +128,7 @@ function SetPieces({ p }: { p: Product }) {
               <Link href={'/shop/' + x.slug} className={s.setName}>
                 {displayName(x)}
               </Link>
-              <span className={s.setPrice}>
-                {price(x.priceCents / 100)}
-                {ships ? ' · ' + t.preorder : ''}
-              </span>
+              <span className={s.setPrice}>{price(x.priceCents / 100)}</span>
               <div className={s.setSizes}>
                 {x.variants.map((v) => (
                   <button
@@ -239,8 +233,6 @@ export function ProductDetail({ product: p }: { product: Product }) {
   const others = products.filter((x) => !colors.some((c) => c.id === x.id));
   const related = onePerModel([...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)]).slice(0, 4);
   const price = display(p.priceCents / 100);
-  const ships = preorderDate(p, lang);
-  const addLabel = ships ? t.preorderBtn : t.add;
 
   return (
     <div className={s.page}>
@@ -298,7 +290,6 @@ export function ProductDetail({ product: p }: { product: Product }) {
                 <h1 className={s.pdpH1}>{displayName(p)}</h1>
                 <div className={s.priceBlock}>
                   <span className={s.pdpPrice}>{price}</span>
-                  {ships && <span className={s.preorderBadge}>{t.preorderShips(ships)}</span>}
                   <span className={s.vat}>
                     {t.vat}{' '}
                     <Link href="/policies/shipping" className={s.ul}>
@@ -345,12 +336,11 @@ export function ProductDetail({ product: p }: { product: Product }) {
                 )}
               </div>
               <button ref={addRef} className={`${s.addBtn} ${added ? s.addBtnAdded : ''}`} onClick={() => add()}>
-                {added ? t.addedCheck : size ? addLabel + ' · ' + price : t.choose}
+                {added ? t.addedCheck : size ? t.add + ' · ' + price : t.choose}
               </button>
               <SetPieces p={p} />
               <div className={s.perks}>
-                {/* Pre-orders ship from their own date: drop the shipping-time perk. */}
-                {t.perks(amount(settings.freeShipCents)).slice(ships ? 1 : 0).map((pk) => (
+                {t.perks(amount(settings.freeShipCents)).map((pk) => (
                   <span key={pk} className={s.perk}>
                     <span className={s.perkDot} />
                     {pk}
@@ -395,7 +385,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
           </span>
         </div>
         <button className={`${s.buyBarBtn} ${added ? s.addBtnAdded : ''}`} onClick={() => add(true)} tabIndex={barOn ? 0 : -1}>
-          {added ? t.addedCheck : size ? addLabel : t.choose}
+          {added ? t.addedCheck : size ? t.add : t.choose}
         </button>
       </div>
       <CartDrawer />

@@ -6,7 +6,6 @@ vi.mock('@/lib/catalog', () => ({
   loadSettings: async () => ({ freeShipCents: 8000, shipDeCents: 495, shipIntlCents: 1495 }),
   mapProduct: (r: { id: string }) => ({ id: r.id, name: 'Tee', priceCents: 5000, variants: [{ size: 'M', stock: 5 }] }),
 }));
-vi.mock('@/lib/preorder', () => ({ isTbd: () => false, preorderDate: () => null }));
 
 import { priceCart } from '@/lib/checkout';
 

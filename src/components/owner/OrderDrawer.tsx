@@ -78,9 +78,6 @@ export function OrderDrawer() {
         {od.flags.includes('withdrawal') && od.payment === 'paid' && (
           <div style={{ ...sx('margin:0 22px 12px;padding:10px 14px;border-radius:12px;font-size:13px'), background: TONE.amber[0], color: TONE.amber[1] }}>{t.flags.withdrawalNote}{wc && ' ' + t.flags.withdrawalDue(dm(new Date(new Date(od.withdrawnAt!).getTime() + WITHDRAWAL_REFUND_DAYS * DAY).toISOString()), wc.left)}</div>
         )}
-        {od.flags.includes('preorder') && (
-          <div style={{ ...sx('margin:0 22px 12px;padding:10px 14px;border-radius:12px;font-size:13px'), background: TONE.blue[0], color: TONE.blue[1] }}>{t.flags.preorderNote}</div>
-        )}
         {od.labelError && od.labelError !== 'creating' && (
           <div style={{ ...sx('margin:0 22px 12px;padding:10px 14px;border-radius:12px;font-size:13px;overflow-wrap:anywhere'), background: od.labelError.startsWith('Hinweis') ? TONE.amber[0] : TONE.red[0], color: od.labelError.startsWith('Hinweis') ? TONE.amber[1] : TONE.red[1] }}>
             {od.labelError.startsWith('Hinweis') ? od.labelError : `${t.dhl.failed}: ${od.labelError}`}

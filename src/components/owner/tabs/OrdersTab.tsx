@@ -58,8 +58,6 @@ export function OrdersTab() {
         ? wc
           ? t.flags.withdrawalDay(wc.day)
           : t.flags.withdrawal
-      : o.flags.includes('preorder') && toShip(o)
-        ? t.flags.preorder
       : ci === 3
         ? t.flags.refundDue
         : awaiting(o)

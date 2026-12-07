@@ -45,8 +45,7 @@ function productJsonLd(p: Product) {
       url: `${base}/shop/${p.slug}`,
       priceCurrency: 'EUR',
       price: (p.priceCents / 100).toFixed(2),
-      availability: p.preorder ? 'https://schema.org/PreOrder' : inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      ...(p.preorder && p.shipsFrom ? { availabilityStarts: p.shipsFrom } : {}),
+      availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
     },
   };
