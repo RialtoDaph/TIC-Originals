@@ -98,7 +98,7 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
       de: {
         eyebrow: 'Service / Versand',
         title: 'Versand & Zahlung',
-        intro: 'Lagerware verschicken wir innerhalb von 1–3 Werktagen mit DHL. Vorbestellungen ab dem beim Artikel angegebenen Versandtermin.',
+        intro: 'Lagerware verschicken wir innerhalb von 1–3 Werktagen mit DHL.',
         blocks: [
           { type: 'table', h: 'Versandkosten', rows: [['Deutschland (1 bis 4 Werktage)', s.de], ['EU-Länder', s.intl], [`Deutschland ab ${s.free} Bestellwert`, 'Kostenlos']] },
           { type: 'text', h: 'Kostenloser Versand', p: `Die ${s.free.replace(/\s/g, '-')}-Grenze gilt für Lieferungen innerhalb Deutschlands und für den Warenwert nach Abzug von Rabattcodes. Wir liefern derzeit nur innerhalb der EU.` },
@@ -111,7 +111,7 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
       en: {
         eyebrow: 'Service / Shipping',
         title: 'Shipping & Payment',
-        intro: 'In-stock items ship within 1–3 business days via DHL. Pre-orders ship from the date shown with the item.',
+        intro: 'In-stock items ship within 1–3 business days via DHL.',
         blocks: [
           { type: 'table', h: 'Shipping rates', rows: [['Germany (1 to 4 business days)', s.de], ['EU countries', s.intl], [`Germany, orders over ${s.free}`, 'Free']] },
           { type: 'text', h: 'Free shipping', p: `The ${s.free} threshold applies to deliveries within Germany and to the order value after discount codes. We currently ship within the EU only.` },
@@ -129,7 +129,7 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
         intro: 'Passt nicht? Kein Problem. Du kannst deine Bestellung innerhalb von 14 Tagen nach Erhalt ohne Angabe von Gründen widerrufen und bekommst dein Geld zurück.',
         blocks: [
           { type: 'steps', h: 'So funktioniert es', steps: [['Widerruf erklären', 'Schreib uns innerhalb von 14 Tagen nach Erhalt eine kurze Nachricht an company@ticoriginals.com, gerne mit Bestellnummer. Du kannst auch das Muster-Widerrufsformular nutzen, musst aber nicht.'], ['Ware verpacken', 'Pack die Artikel sicher ein, am besten in der Originalverpackung.'], ['Zurückschicken', 'Schick das Paket spätestens 14 Tage nach deinem Widerruf an die Adresse, die wir dir mitteilen. Versand mit Sendungsnummer empfohlen.'], ['Rückerstattung', 'Wir erstatten dir den Kaufpreis inklusive der ursprünglichen Standard-Versandkosten spätestens 14 Tage nach Eingang deines Widerrufs über dein ursprüngliches Zahlungsmittel. Wir dürfen die Erstattung zurückhalten, bis die Ware bei uns ist oder du die Rücksendung nachgewiesen hast.']] },
-          { type: 'list', h: 'Gut zu wissen', items: ['Das gesetzliche Widerrufsrecht gilt für alle Artikel, auch für reduzierte Sale-Artikel und Vorbestellungen.', 'Anprobieren wie im Laden ist völlig okay. Bitte trag die Sachen nicht, wasch sie nicht und lass die Etiketten dran.', 'Ein Kaufnachweis ist nicht nötig. Die Bestellnummer hilft uns aber, deine Rücksendung schnell zuzuordnen.'] },
+          { type: 'list', h: 'Gut zu wissen', items: ['Das gesetzliche Widerrufsrecht gilt für alle Artikel, auch für reduzierte Sale-Artikel.', 'Anprobieren wie im Laden ist völlig okay. Bitte trag die Sachen nicht, wasch sie nicht und lass die Etiketten dran.', 'Ein Kaufnachweis ist nicht nötig. Die Bestellnummer hilft uns aber, deine Rücksendung schnell zuzuordnen.'] },
           { type: 'text', h: 'Wertersatz', p: 'Verliert die Ware an Wert, weil du sie über das Prüfen von Beschaffenheit, Eigenschaften und Funktionsweise hinaus benutzt hast (z. B. getragen, gewaschen oder Etiketten entfernt), kannst du trotzdem widerrufen. Wir können dann aber Ersatz für den Wertverlust verlangen.' },
           { type: 'text', h: 'Kosten der Rücksendung', p: 'Die unmittelbaren Kosten der Rücksendung trägst du. Ist die Ware mangelhaft oder haben wir dir den falschen Artikel geschickt, übernehmen wir die Rücksendekosten.' },
           { type: 'text', h: 'Umtausch', p: 'Wir bieten keinen direkten Umtausch an. Für Größen- oder Farbwechsel schicke den Artikel zur Erstattung zurück und bestelle neu.' },
@@ -142,7 +142,7 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
         intro: 'Not the right fit? No worries. You can withdraw from your order within 14 days of delivery without giving a reason and get your money back.',
         blocks: [
           { type: 'steps', h: 'How it works', steps: [['Tell us', 'Send a short message to company@ticoriginals.com within 14 days of delivery, ideally with your order number. You can use the sample withdrawal form, but you do not have to.'], ['Pack your item', 'Pack the items securely, ideally in the original packaging.'], ['Ship it back', 'Send the parcel to the address we give you no later than 14 days after your withdrawal. Tracked shipping recommended.'], ['Get refunded', 'We refund the purchase price including the original standard shipping cost no later than 14 days after receiving your withdrawal, using your original payment method. We may withhold the refund until the goods are back with us or you have shown that you sent them.']] },
-          { type: 'list', h: 'Good to know', items: ['The statutory right of withdrawal applies to all items, including sale items and pre-orders.', 'Trying things on like in a store is totally fine. Please do not wear or wash them and keep the tags on.', 'No proof of purchase needed. Your order number helps us match your return quickly, though.'] },
+          { type: 'list', h: 'Good to know', items: ['The statutory right of withdrawal applies to all items, including sale items.', 'Trying things on like in a store is totally fine. Please do not wear or wash them and keep the tags on.', 'No proof of purchase needed. Your order number helps us match your return quickly, though.'] },
           { type: 'text', h: 'Loss of value', p: 'If the goods lose value because you handled them beyond what is needed to check their nature, characteristics and functioning (e.g. worn, washed or tags removed), you can still withdraw. We may then ask you to compensate for the loss in value.' },
           { type: 'text', h: 'Return shipping costs', p: 'You bear the direct cost of returning the goods. If the item is faulty or we shipped the wrong product, we cover the return cost.' },
           { type: 'text', h: 'Exchanges', p: 'We do not offer direct exchanges. To change size or color, return the item for a refund and place a new order.' },
@@ -261,12 +261,11 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
           { type: 'text', h: '§ 3 Korrektur von Eingabefehlern', p: 'Bis zum Klick auf „Zahlungspflichtig bestellen“ kannst du deine Eingaben jederzeit prüfen und korrigieren: Artikel, Größen und Mengen im Warenkorb, deine Angaben in den Formularfeldern des Checkouts sowie die Bestellübersicht. Du kannst den Bestellvorgang auch jederzeit abbrechen, indem du das Browserfenster schließt.' },
           { type: 'text', h: '§ 4 Vertragssprache und Speicherung des Vertragstexts', p: 'Vertragssprache ist Deutsch oder Englisch, je nach der im Shop gewählten Sprache. Wir speichern den Vertragstext (deine Bestelldaten). Nach der Bestellung erhältst du eine Bestellbestätigung per E-Mail mit den Bestelldaten, der Widerrufsbelehrung und dem Muster-Widerrufsformular. Diese AGB kannst du jederzeit auf dieser Seite abrufen, speichern und ausdrucken. Wenn du ein Kundenkonto hast, findest du deine Bestellungen auch dort.' },
           { type: 'text', h: '§ 5 Preise und Versand', p: `Alle Preise sind Endpreise; gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Wir liefern innerhalb der EU. Versandkosten: Deutschland ${s.de} (ab ${s.free} Bestellwert kostenlos), übrige EU-Länder ${s.intl}.` },
-          { type: 'text', h: '§ 6 Vorbestellungen', p: 'Artikel, die als „Vorbestellung“ gekennzeichnet sind, sind noch nicht auf Lager. Den Versandtermin („Versand spätestens am …“) siehst du beim Artikel im Shop, im Warenkorb, im Checkout und in der Bestellbestätigung; steht dort noch kein Termin, teilen wir ihn dir per E-Mail mit. Vorbestellartikel versenden wir spätestens am angegebenen Termin. Sobald deine Bestellung unterwegs ist, bekommst du eine E-Mail mit der Sendungsnummer. Enthält deine Bestellung Vorbestellartikel und sofort lieferbare Artikel, versenden wir die gesamte Bestellung zusammen, sobald alle Artikel da sind.' },
-          { type: 'text', h: '§ 7 Zahlung', p: `Zahlung per ${PAYMENT_TEXT.de}. Die Zahlung ist mit der Bestellung sofort fällig, auch bei Vorbestellungen.` },
-          { type: 'text', h: '§ 8 Eigentumsvorbehalt', p: 'Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum.' },
-          { type: 'text', h: '§ 9 Widerrufsrecht', p: 'Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Die unmittelbaren Kosten der Rücksendung trägst du. Einzelheiten siehe Widerrufsbelehrung.' },
-          { type: 'text', h: '§ 10 Gewährleistung', p: 'Es gelten die gesetzlichen Mängelhaftungsrechte.' },
-          { type: 'text', h: '§ 11 Streitbeilegung', p: 'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.' },
+          { type: 'text', h: '§ 6 Zahlung', p: `Zahlung per ${PAYMENT_TEXT.de}. Die Zahlung ist mit der Bestellung sofort fällig.` },
+          { type: 'text', h: '§ 7 Eigentumsvorbehalt', p: 'Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum.' },
+          { type: 'text', h: '§ 8 Widerrufsrecht', p: 'Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Die unmittelbaren Kosten der Rücksendung trägst du. Einzelheiten siehe Widerrufsbelehrung.' },
+          { type: 'text', h: '§ 9 Gewährleistung', p: 'Es gelten die gesetzlichen Mängelhaftungsrechte.' },
+          { type: 'text', h: '§ 10 Streitbeilegung', p: 'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.' },
         ],
       },
       en: {
@@ -279,12 +278,11 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
           { type: 'text', h: '§ 3 Correcting input errors', p: 'Until you click "Place order" you can check and correct your entries at any time: items, sizes and quantities in the cart, your details in the checkout form fields and the order summary. You can also cancel the order process at any time by closing the browser window.' },
           { type: 'text', h: '§ 4 Contract language and storage of the contract text', p: 'The contract language is German or English, depending on the language selected in the shop. We store the contract text (your order data). After ordering you receive an order confirmation email containing the order details, the withdrawal information and the sample withdrawal form. You can view, save and print these terms on this page at any time. If you have a customer account, your orders are also listed there.' },
           { type: 'text', h: '§ 5 Prices and shipping', p: `All prices are final prices; no VAT is charged under § 19 UStG. We deliver within the EU. Shipping: Germany ${s.de} (free over ${s.free}), other EU countries ${s.intl}.` },
-          { type: 'text', h: '§ 6 Pre-orders', p: 'Items marked "Pre-order" are not yet in stock. The shipping date ("ships by …") is shown with the item in the shop, in the cart, at checkout and in the order confirmation; if no date is shown yet, we will email it to you. Pre-order items ship by the stated date at the latest. Once your order is on its way, you get an email with the tracking number. If your order contains both pre-order and in-stock items, we ship the whole order together once everything is in stock.' },
-          { type: 'text', h: '§ 7 Payment', p: `Payment by ${PAYMENT_TEXT.en.charAt(0).toLowerCase() + PAYMENT_TEXT.en.slice(1)}. Payment is due immediately when you order, including for pre-orders.` },
-          { type: 'text', h: '§ 8 Retention of title', p: 'Goods remain our property until paid in full.' },
-          { type: 'text', h: '§ 9 Right of withdrawal', p: 'Consumers have a statutory right of withdrawal. You bear the direct cost of returning the goods. See Right of Withdrawal for details.' },
-          { type: 'text', h: '§ 10 Warranty', p: 'Statutory warranty rights apply.' },
-          { type: 'text', h: '§ 11 Dispute resolution', p: 'We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.' },
+          { type: 'text', h: '§ 6 Payment', p: `Payment by ${PAYMENT_TEXT.en.charAt(0).toLowerCase() + PAYMENT_TEXT.en.slice(1)}. Payment is due immediately when you order.` },
+          { type: 'text', h: '§ 7 Retention of title', p: 'Goods remain our property until paid in full.' },
+          { type: 'text', h: '§ 8 Right of withdrawal', p: 'Consumers have a statutory right of withdrawal. You bear the direct cost of returning the goods. See Right of Withdrawal for details.' },
+          { type: 'text', h: '§ 9 Warranty', p: 'Statutory warranty rights apply.' },
+          { type: 'text', h: '§ 10 Dispute resolution', p: 'We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.' },
         ],
       },
     },
@@ -315,9 +313,9 @@ export function policyPage(key: PolicyKey, lang: Lang, s: ShipAmounts): PolicyPa
 export function faq(lang: Lang, s: ShipAmounts): [string, string][] {
   return lang === 'de'
     ? [
-        ['Wie lange dauert der Versand?', 'Lagerware verschicken wir innerhalb von 1–3 Werktagen. Innerhalb Deutschlands dauert die Zustellung danach 1 bis 4 Werktage mit DHL. Vorbestellungen versenden wir ab dem angegebenen Versandtermin.'],
+        ['Wie lange dauert der Versand?', 'Lagerware verschicken wir innerhalb von 1–3 Werktagen. Innerhalb Deutschlands dauert die Zustellung danach 1 bis 4 Werktage mit DHL.'],
         ['Was kostet der Versand?', `Deutschland ${s.de}, ab ${s.free} Bestellwert kostenlos. Übrige EU-Länder ${s.intl}.`],
-        ['Kann ich meine Bestellung zurückgeben?', 'Ja, du hast ab Erhalt der Ware 14 Tage gesetzliches Widerrufsrecht, auch für Sale-Artikel und Vorbestellungen. Schreib uns an company@ticoriginals.com. Die Kosten der Rücksendung trägst du.'],
+        ['Kann ich meine Bestellung zurückgeben?', 'Ja, du hast ab Erhalt der Ware 14 Tage gesetzliches Widerrufsrecht, auch für Sale-Artikel. Schreib uns an company@ticoriginals.com. Die Kosten der Rücksendung trägst du.'],
         ['Welche Zahlungsmethoden akzeptiert ihr?', `${PAYMENT_TEXT.de}.`],
         ['Liefert ihr ins Ausland?', `Ja, in alle EU-Länder für ${s.intl} Versand. Lieferungen außerhalb der EU folgen später.`],
         ['Wie verfolge ich meine Bestellung?', 'Du bekommst nach dem Versand eine Sendungsnummer per E-Mail. Oder nutze Track Order mit deiner Bestellnummer.'],
@@ -325,9 +323,9 @@ export function faq(lang: Lang, s: ShipAmounts): [string, string][] {
         ['Wird Mehrwertsteuer berechnet?', 'Nein. Als Kleinunternehmer gemäß § 19 UStG berechnen wir keine Umsatzsteuer. Die angezeigten Preise sind Endpreise.'],
       ]
     : [
-        ['How long does shipping take?', 'In-stock items ship within 1–3 business days. Delivery within Germany then takes 1 to 4 business days via DHL. Pre-orders ship from the stated date.'],
+        ['How long does shipping take?', 'In-stock items ship within 1–3 business days. Delivery within Germany then takes 1 to 4 business days via DHL.'],
         ['How much is shipping?', `Germany ${s.de}, free on orders over ${s.free}. Other EU countries ${s.intl}.`],
-        ['Can I return my order?', 'Yes, you have a statutory 14-day right of withdrawal from delivery, including sale items and pre-orders. Email company@ticoriginals.com. You pay the return shipping.'],
+        ['Can I return my order?', 'Yes, you have a statutory 14-day right of withdrawal from delivery, including sale items. Email company@ticoriginals.com. You pay the return shipping.'],
         ['Which payment methods do you accept?', `${PAYMENT_TEXT.en}.`],
         ['Do you ship internationally?', `Yes, to all EU countries for ${s.intl}. Shipping outside the EU will follow later.`],
         ['How do I track my order?', "You'll get a tracking number by email once it ships. Or use Track Order with your order number."],

@@ -2,7 +2,6 @@
 import type { Lang } from '@/lib/types';
 import { fmtCents } from '@/lib/format';
 import { countryName } from '@/lib/countries';
-import { fmtShipDate } from '@/lib/preorder';
 import { POLICY_T, withdrawalSections } from './policies';
 
 export interface EmailOrder {
@@ -66,19 +65,6 @@ function address(o: EmailOrder, lang: Lang) {
   return [`${o.first_name} ${o.last_name}`, o.street, o.extra, `${o.zip} ${o.city}`, countryName(o.country, lang)].filter(Boolean).join('\n');
 }
 
-/** Pre-order paragraph: when the order ships and that the tracking number follows by email. */
-function preorderInfo(ships: string | 'tbd' | null, lang: Lang, ceo = false): string {
-  if (!ships) return '';
-  if (lang === 'de') {
-    return ships === 'tbd'
-      ? '\nVORBESTELLUNG: Deine Bestellung enthält Vorbestellartikel. Den Versandtermin teilen wir dir per E-Mail mit, sobald er feststeht. Wir versenden die gesamte Bestellung zusammen.'
-      : `\nVORBESTELLUNG: Deine Bestellung enthält Vorbestellartikel. Wir versenden die gesamte Bestellung spätestens am ${fmtShipDate(ships, lang)}. ${ceo ? 'Wir melden uns, um die Übergabe mit dir abzusprechen.' : 'Sobald sie unterwegs ist, bekommst du eine E-Mail mit der DHL-Sendungsnummer.'}`;
-  }
-  return ships === 'tbd'
-    ? "\nPRE-ORDER: Your order contains pre-order items. We'll email you the shipping date as soon as it's set. The whole order ships together."
-    : `\nPRE-ORDER: Your order contains pre-order items. We ship the whole order by ${fmtShipDate(ships, lang)} at the latest. ${ceo ? "We'll contact you to agree the hand-over." : "Once it's on its way, you'll get an email with the DHL tracking number."}`;
-}
-
 /** Orders with the CEO shipping option: no DHL tracking, the date is agreed by email. */
 function ceoInfo(o: EmailOrder, lang: Lang): string {
   if (o.carrier !== 'CEO') return '';
@@ -87,7 +73,7 @@ function ceoInfo(o: EmailOrder, lang: Lang): string {
     : '\nSHIPPING: You chose "Delivery by CEO". Our CEO delivers your parcel to you in person, so there is no DHL tracking number. We will email you to agree the delivery date.';
 }
 
-export function orderConfirmation(o: EmailOrder, items: EmailItem[], lang: Lang, paymentPending: boolean, ships: string | 'tbd' | null = null): Email {
+export function orderConfirmation(o: EmailOrder, items: EmailItem[], lang: Lang, paymentPending: boolean): Email {
   if (lang === 'de') {
     return {
       subject: `Bestellbestätigung ${o.order_no}`,
@@ -96,7 +82,6 @@ export function orderConfirmation(o: EmailOrder, items: EmailItem[], lang: Lang,
         '',
         `danke für deine Bestellung ${o.order_no}. Hiermit bestätigen wir den Eingang und nehmen deine Bestellung an.`,
         paymentPending ? 'Deine Lastschrift wird noch von der Bank bestätigt. Wir versenden, sobald die Zahlung eingegangen ist.' : '',
-        preorderInfo(ships, lang, o.carrier === 'CEO'),
         ceoInfo(o, lang),
         '',
         lines(items, o, lang),
@@ -121,7 +106,6 @@ export function orderConfirmation(o: EmailOrder, items: EmailItem[], lang: Lang,
       '',
       `thanks for your order ${o.order_no}. This email confirms we received and accepted your order.`,
       paymentPending ? "Your direct debit is still being confirmed by the bank. We'll ship as soon as the payment arrives." : '',
-      preorderInfo(ships, lang, o.carrier === 'CEO'),
       ceoInfo(o, lang),
       '',
       lines(items, o, lang),

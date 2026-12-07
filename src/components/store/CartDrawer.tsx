@@ -5,12 +5,11 @@ import { useRef, useState } from 'react';
 import { useStore } from './StoreProvider';
 import { useDialog } from './dialog';
 import { Photo } from './Photo';
-import { preorderDate } from '@/lib/preorder';
 import s from './CartDrawer.module.css';
 
 /** Slide-in cart with quantity steppers; amounts follow the display currency (checkout charges EUR). */
 export function CartDrawer() {
-  const { t, lang, cart, cartCount, cartOpen, setCartOpen, setQty, productById, price, currency, subtotalEur, settings } = useStore();
+  const { t, cart, cartCount, cartOpen, setCartOpen, setQty, productById, price, currency, subtotalEur, settings } = useStore();
   const asideRef = useRef<HTMLElement>(null);
   // Stays mounted after closing until the slide-out animation has finished.
   const [mounted, setMounted] = useState(cartOpen);
@@ -58,10 +57,7 @@ export function CartDrawer() {
               <Photo src={productById(c.id)?.images[0]} alt="" className={s.thumb} sizes="72px" width={72} height={80} />
               <div className={s.infoEdit}>
                 <span className={s.name}>{c.name}</span>
-                <span className={s.meta}>
-                  {c.size}
-                  {preorderDate(productById(c.id), lang) ? ' · ' + t.preorderShips(preorderDate(productById(c.id), lang)!) : ''}
-                </span>
+                <span className={s.meta}>{c.size}</span>
                 <div className={s.qtyRow}>
                   <div className={s.stepper}>
                     <button className={s.stepBtn} onClick={() => setQty(i, -1)} aria-label="−1">

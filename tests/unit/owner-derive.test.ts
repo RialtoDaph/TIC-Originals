@@ -75,8 +75,6 @@ const product = (p: Partial<OProduct> = {}): OProduct => ({
   priceCents: 10000,
   images: [],
   model: '',
-  preorder: false,
-  shipsFrom: null,
   setName: '',
   color: '',
   materialDe: '',

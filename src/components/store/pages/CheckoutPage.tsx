@@ -12,7 +12,6 @@ import { COUNTRIES } from '@/lib/countries';
 import { CEO_SHIP_CENTS, computeTotals, discountCents, type ShipMethod, type Totals } from '@/lib/pricing';
 import { addressErrors, type AddressInput } from '@/lib/validation';
 import { Photo } from '../Photo';
-import { latestShipDate, preorderDate } from '@/lib/preorder';
 import { CLAIMED_CODE_KEY } from '@/lib/constants';
 import s from './Checkout.module.css';
 
@@ -210,7 +209,6 @@ function CheckoutForm({
   stripeReady: boolean;
 }) {
   const { t, lang, cart, setQty, productById, money, amount, clearCart, settings } = useStore();
-  const preShip = latestShipDate(cart.map((c) => productById(c.id)), lang);
   const router = useRouter();
   const stripe = useStripe();
   const elements = useElements();
@@ -428,7 +426,7 @@ function CheckoutForm({
               <input type="radio" name="ship" className={s.shipRadio} checked={shipMethod === 'dhl'} onChange={() => setShipMethod('dhl')} />
               <div className={s.shipText}>
                 <span className={s.shipName}>{country === 'DE' ? t.shipDE : t.shipINT}</span>
-                <span className={s.shipEta}>{preShip ? t.preorderShips(preShip) : country === 'DE' ? t.etaDE : t.etaINT}</span>
+                <span className={s.shipEta}>{country === 'DE' ? t.etaDE : t.etaINT}</span>
               </div>
               <span className={s.shipPrice}>{shipMethod === 'dhl' ? shipLabel : totals.subtotalCents === 0 || (country === 'DE' && totals.netCents >= settings.freeShipCents) ? t.free : money((country === 'DE' ? settings.shipDeCents : settings.shipIntlCents) / 100)}</span>
             </label>
@@ -489,7 +487,6 @@ function CheckoutForm({
               {t.guarantee}
             </Link>
           </p>
-          {preShip && <p className={s.preorderNote}>{t.preorderNote(preShip)}</p>}
           {hasErrors && (
             <span className={s.formErr} role="alert">
               {t.fixErrors}
@@ -555,10 +552,7 @@ function CheckoutForm({
                 </div>
                 <div className={s.itemInfo}>
                   <span className={s.itemName}>{c.name}</span>
-                  <span className={s.itemMeta}>
-                    {c.size}
-                    {preorderDate(productById(c.id), lang) ? ' · ' + t.preorderShips(preorderDate(productById(c.id), lang)!) : ''}
-                  </span>
+                  <span className={s.itemMeta}>{c.size}</span>
                   <div className={s.qtyRow}>
                     <div className={s.stepper}>
                       <button type="button" className={s.stepBtn} onClick={() => setQty(i, -1)} aria-label="−1" disabled={busy}>

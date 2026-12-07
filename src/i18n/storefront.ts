@@ -2,7 +2,6 @@
 // Amounts that come from the shop settings (shipping rates, free-shipping threshold) are
 // passed in as already formatted strings so the texts always match what checkout charges.
 import type { Lang } from '@/lib/types';
-import { isTbd } from '@/lib/preorder';
 
 type M = string; // formatted money, e.g. "80 €" / "€80"
 
@@ -10,9 +9,9 @@ const de = {
   cart: 'Warenkorb',
   account: 'Account',
   // Home
-  heroTitle: 'Drop 001 — Pre-Order',
+  heroTitle: 'Drop 001',
   shopNow: 'Shop Now',
-  availableNow: 'Pre-Order Now',
+  availableNow: 'Available Now',
   limited: 'Limited Stock',
   viewAllHome: 'Alle Produkte',
   added: 'Hinzugefügt',
@@ -62,16 +61,11 @@ const de = {
   size: 'Größe',
   color: 'Farbe',
   colorsN: (n: number) => `${n} Farben`,
-  preorder: 'Vorbestellung',
-  preorderShips: (d: string) => (isTbd(d) ? 'Vorbestellung · Versandtermin folgt' : `Vorbestellung · Versand spätestens am ${d}`),
-  preorderBtn: 'Vorbestellen',
-  preorderNote: (d: string) =>
-    `Deine Bestellung enthält Vorbestellartikel. Wir versenden die gesamte Bestellung, sobald alle Artikel da sind${isTbd(d) ? ' – den Termin teilen wir dir per E-Mail mit' : ` – spätestens am ${d}`}.`,
   completeSet: 'Komplettes Set',
-  marquee: 'Drop 001 · Chosen1 · Pre-Order',
+  marquee: 'Drop 001 · Chosen1 · Available Now',
   lookEyebrow: 'Drop 001 — Lookbook',
   lookTitle: 'Chosen1',
-  lookText: 'Chosen1 Crewneck und Chosen1 Pants in Grau und Weiß. Als Set gedacht, auf der Straße fotografiert. Limitiert, nur als Vorbestellung.',
+  lookText: 'Chosen1 Crewneck und Chosen1 Pants in Grau und Weiß. Als Set gedacht, auf der Straße fotografiert. Limitiert und ab Lager lieferbar.',
   lookCta: 'Kollektion entdecken',
   setHint: 'Passt zusammen – Größe wählen und direkt hinzufügen.',
   sizeGuide: 'Größentabelle',
@@ -165,12 +159,10 @@ const de = {
     `Wir haben die Bestellbestätigung an ${e} geschickt. Sobald dein Paket unterwegs ist, bekommst du die Sendungsnummer per E-Mail.`,
   next: [
     { n: '01', p: 'Bestellbestätigung per E-Mail (Vertragsschluss)' },
-    { n: '02', p: 'Versand mit DHL, Vorbestellungen ab dem angegebenen Versandtermin' },
+    { n: '02', p: 'Versand mit DHL' },
     { n: '03', p: 'Sendungsnummer per E-Mail, verfolgbar unter Track Order' },
   ],
   keepShopping: 'Weiter shoppen',
-  successPreorder: (d: string | null) =>
-    d ? `Vorbestellung: Wir versenden deine Bestellung spätestens am ${d}. Sobald sie unterwegs ist, bekommst du die DHL-Sendungsnummer per E-Mail.` : 'Vorbestellung: Den Versandtermin schicken wir dir per E-Mail, sobald er feststeht.',
   // Not in the designs: loading / error states.
   paying: 'Wird bearbeitet …',
   payFailed: 'Die Zahlung ist fehlgeschlagen. Bitte versuche es erneut oder wähle eine andere Zahlungsart.',
@@ -260,9 +252,9 @@ type Dict = typeof de;
 const en: Dict = {
   cart: 'Cart',
   account: 'Account',
-  heroTitle: 'Drop 001 — Pre-Order',
+  heroTitle: 'Drop 001',
   shopNow: 'Shop Now',
-  availableNow: 'Pre-Order Now',
+  availableNow: 'Available Now',
   limited: 'Limited Stock',
   viewAllHome: 'View all',
   added: 'Added',
@@ -311,16 +303,11 @@ const en: Dict = {
   size: 'Size',
   color: 'Colour',
   colorsN: (n: number) => `${n} colours`,
-  preorder: 'Pre-order',
-  preorderShips: (d: string) => (isTbd(d) ? 'Pre-order · shipping date to follow' : `Pre-order · ships by ${d}`),
-  preorderBtn: 'Pre-order',
-  preorderNote: (d: string) =>
-    `Your order contains pre-order items. We ship the whole order once everything is in stock${isTbd(d) ? ' – we will email you the date' : ` – expected from ${d}`}.`,
   completeSet: 'Complete the set',
-  marquee: 'Drop 001 · Chosen1 · Pre-Order',
+  marquee: 'Drop 001 · Chosen1 · Available Now',
   lookEyebrow: 'Drop 001 — Lookbook',
   lookTitle: 'Chosen1',
-  lookText: 'Chosen1 Crewneck and Chosen1 Pants in grey and white. Made as sets, shot on the street. Limited, pre-order only.',
+  lookText: 'Chosen1 Crewneck and Chosen1 Pants in grey and white. Made as sets, shot on the street. Limited and in stock now.',
   lookCta: 'Explore the collection',
   setHint: 'Made to match – pick a size and add it straight away.',
   sizeGuide: 'Size guide',
@@ -412,12 +399,10 @@ const en: Dict = {
     `We sent the order confirmation to ${e}. Once your parcel ships you'll get the tracking number by email.`,
   next: [
     { n: '01', p: 'Order confirmation by email' },
-    { n: '02', p: 'Shipped with DHL; pre-orders from the stated shipping date' },
+    { n: '02', p: 'Shipped with DHL' },
     { n: '03', p: 'Tracking number by email, trackable under Track Order' },
   ],
   keepShopping: 'Keep shopping',
-  successPreorder: (d: string | null) =>
-    d ? `Pre-order: we ship your order by ${d} at the latest. Once it's on its way, you'll get the DHL tracking number by email.` : "Pre-order: we'll email you the shipping date as soon as it's set.",
   paying: 'Processing …',
   payFailed: 'The payment failed. Please try again or choose another payment method.',
   pricesChanged: 'Prices or availability have changed. Please review your order.',
