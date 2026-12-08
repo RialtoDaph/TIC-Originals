@@ -46,7 +46,7 @@ function formatUntil(v: string, lang: Lang) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** Looping hero video; the poster stays visible when it can't play or the visitor prefers reduced motion. */
+/** Looping hero video; the still behind it stays visible when it can't play or the visitor prefers reduced motion. */
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -58,11 +58,18 @@ function HeroVideo() {
     if (!saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
   }, []);
   return (
-    <video ref={ref} poster={img(SITE_IMAGES.hero)} className={s.heroVideo} muted loop playsInline preload="none" aria-hidden="true">
-      {/* Phones get a smaller portrait crop (~0.3 MB instead of ~0.9 MB). */}
-      <source src={img(SITE_IMAGES.heroVideoMobile)} type="video/mp4" media="(max-width: 700px)" />
-      <source src={img(SITE_IMAGES.heroVideo)} type="video/mp4" />
-    </video>
+    <>
+      {/* A <picture> instead of `poster`, which can't differ per screen size. */}
+      <picture>
+        <source srcSet={img(SITE_IMAGES.heroMobile)} media="(max-width: 700px)" />
+        <img src={img(SITE_IMAGES.hero)} alt="" className={s.heroVideo} fetchPriority="high" />
+      </picture>
+      <video ref={ref} className={s.heroVideo} muted loop playsInline preload="none" aria-hidden="true">
+        {/* Phones get a smaller portrait video (~0.3 MB instead of ~1.2 MB). */}
+        <source src={img(SITE_IMAGES.heroVideoMobile)} type="video/mp4" media="(max-width: 700px)" />
+        <source src={img(SITE_IMAGES.heroVideo)} type="video/mp4" />
+      </video>
+    </>
   );
 }
 

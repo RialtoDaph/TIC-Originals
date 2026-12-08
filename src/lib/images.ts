@@ -14,7 +14,8 @@ const PLACEHOLDER = '/img/hf_20261002_221632_5de61919-3487-471c-98da-f50f80165bf
 
 /** Site imagery that isn't tied to a product (placeholders from the design handoff). */
 export const SITE_IMAGES = {
-  hero: '/img/hf_20261002_221632_5de61919-3487-471c-98da-f50f80165bf1.jpg',
+  hero: '/img/hero-backyard.jpg',
+  heroMobile: '/img/hero-backyard-mobile.jpg',
   heroVideo: '/video/hero.mp4',
   heroVideoMobile: '/video/hero-mobile.mp4',
   discountPopup: '/img/products/drop002/look-weiss-01.jpg',
