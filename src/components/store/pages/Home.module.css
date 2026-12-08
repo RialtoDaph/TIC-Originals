@@ -121,12 +121,22 @@
   .lookDetailWrap { display: none; }
 }
 
+/* Desktop hero: the video moves by itself, so no parallax here. It lifted the media and cut off the
+   standing figure's head. Anchored to the top, only the faded bottom gets cropped. */
+@media (min-width: 701px) {
+  .heroMedia { top: 0; bottom: 0; transform: none !important; }
+  .heroVideo { object-position: center top; }
+  .fade { height: 300px; }
+}
+
 @media (max-width: 700px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catGrid > * { grid-column: span 2 !important; }
   .available { font-size: 52px; }
   .heroContent { gap: 72px; }
+  /* Starts the fade lower so more of the outfits shows; the black-to-white part behind the text is unchanged. */
+  .fade { background: linear-gradient(to bottom, rgba(11, 11, 11, 0) 30%, #000 55%, #fff 100%); }
   .limited { min-width: 0; }
   .tab { left: 12px; padding: 11px 18px calc(11px + env(safe-area-inset-bottom)); font-size: 13px; letter-spacing: 0.02em; }
   .lookCopy { grid-column: 1 / -1; }
