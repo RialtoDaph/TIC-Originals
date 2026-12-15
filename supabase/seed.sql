@@ -1,7 +1,7 @@
 -- Base configuration (safe to keep in production). Values match the design handoff.
 insert into public.site_settings (id, free_ship_cents, ship_de_cents, ship_intl_cents, usd_rate,
   popup_enabled, popup_code, popup_pct, popup_until, ann_left, ann_right)
-values (1, 8000, 495, 1495, 1.10, true, 'WELCOME10', 10, '',
+values (1, 8000, 619, 3099, 1.10, true, 'WELCOME10', 10, '',
   array['@tillicollapseoriginals · 24K Follower', 'Kostenloser Versand in DE ab 80 €', 'Sicher bezahlen · Stripe & PayPal'],
   array['Drop 001 · Out Now', 'Versand am selben Werktag', '14 Tage Rückgabe'])
 on conflict (id) do nothing;
