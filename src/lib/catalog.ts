@@ -67,8 +67,8 @@ export function mapSettings(r: Row): SiteSettings {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   freeShipCents: 8000,
-  shipDeCents: 495,
-  shipIntlCents: 1495,
+  shipDeCents: 619,
+  shipIntlCents: 3099,
   usdRate: 1.1,
   popupEnabled: false,
   popupCode: '',
