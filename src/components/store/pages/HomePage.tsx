@@ -134,7 +134,7 @@ function DiscountPopup({ onClose }: { onClose: () => void }) {
         </button>
         <div className={s.popupLogo}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tic-logo-blue.png" alt="TIC Originals" className={s.popupLogoImg} />
+          <img src="/tic-logo.png" alt="TIC Originals" className={s.popupLogoImg} />
         </div>
         <div className={s.popupText}>
           <span className={s.got}>{t.got}</span>

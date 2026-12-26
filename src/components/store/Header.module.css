@@ -1,6 +1,6 @@
 /* Shared header pieces */
 .logoLink { height: 64px; display: flex; align-items: center; flex-shrink: 0; }
-.logoImg { height: 50px; width: auto; display: block; }
+.logoImg { height: 56px; width: auto; display: block; }
 .nav { display: flex; gap: clamp(14px, 1.8vw, 26px); flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .navLink { white-space: nowrap; }
 .navLinkLine { white-space: nowrap; padding: 6px 0; border-bottom: 2px solid transparent; }
@@ -41,7 +41,7 @@
 .tickerR { animation: tic-glitch 0.45s linear; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .homeHeader { background: #111; color: #fff; border-bottom: 1px solid #2b2b2b; padding: 0 clamp(20px, 4vw, 48px); min-height: 96px; display: flex; align-items: center; gap: clamp(20px, 4vw, 48px); flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
 .homeLogo { height: 72px; display: flex; align-items: center; flex-shrink: 0; }
-.homeLogoImg { height: 58px; width: auto; display: block; }
+.homeLogoImg { height: 66px; width: auto; display: block; }
 .homeNavLink { white-space: nowrap; color: #fff; }
 .cur { position: relative; }
 .curBtn { background: transparent; color: #fff; border: 1px solid #444; padding: 9px 14px; min-width: 140px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; cursor: pointer; }
@@ -76,7 +76,7 @@
   .homeHeader { row-gap: 4px; padding-top: 4px; min-height: 0; }
   .header { min-height: 0; padding-top: 4px; }
   .homeLogo, .logoLink { height: 60px; }
-  .homeLogoImg, .logoImg { height: 44px; }
+  .homeLogoImg, .logoImg { height: 50px; }
   /* The EUR/USD display switch is a desktop extra; checkout always charges EUR. */
   .cur { display: none; }
   /* Bag icon with a count badge instead of the "Warenkorb (0)" label. */

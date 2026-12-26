@@ -8,9 +8,9 @@ export default function NotFound() {
   return (
     <div className="store-root" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#fff' }}>
       <header style={{ background: '#111', padding: '4px clamp(20px, 5vw, 70px)' }}>
-        <Link href="/" aria-label="TIC Originals – Home" style={{ width: 120, height: 56, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Link href="/" aria-label="TIC Originals – Home" style={{ width: 120, height: 64, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tic-logo-blue.png" alt="TIC Originals" style={{ width: 160, height: 'auto', display: 'block' }} />
+          <img src="/tic-logo.png" alt="TIC Originals" style={{ height: 56, width: 'auto', display: 'block' }} />
         </Link>
       </header>
       <main style={{ flex: 1, padding: '96px 20px 120px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, textAlign: 'center' }}>
